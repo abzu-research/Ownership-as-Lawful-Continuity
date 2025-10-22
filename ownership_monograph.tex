@@ -1,0 +1,206 @@
+
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{thmtools}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{csquotes}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!60!black,
+  pdfauthor={CCRUniversity},
+  pdftitle={Ownership as Lawful Continuity: A Monograph on Conceptual and Praxeological Scope},
+  pdfsubject={Lawful Accumulation of Information (LAI), Ownership Card, Ratchets, Membranes, Composability},
+  pdfkeywords={ownership, praxeology, receipts, composability, LAI, membrane, ESR, identity, governance}
+}
+
+% --- Theorem-like environments ---
+\declaretheoremstyle[bodyfont=\itshape, headfont=\bfseries, numbered=no]{named}
+\declaretheorem[style=named]{Principle}
+\declaretheorem[style=named]{Postulate}
+\declaretheorem[style=named]{Axiom}
+\declaretheorem[style=named]{Law}
+\declaretheorem[style=named]{Lemma}
+\declaretheorem[style=named]{Proposition}
+\declaretheorem[style=named]{Theorem}
+\declaretheorem[style=named]{Corollary}
+\declaretheorem[style=named]{Definition}
+
+% --- Macros ---
+\newcommand{\Lc}{L_{\mathrm{c}}}
+\newcommand{\betaStar}{\beta^\star}
+\newcommand{\Kairos}{\phi}
+\newcommand{\Witness}{\mathsf{witness}}
+\newcommand{\Blur}{\mathsf{blur}}
+\newcommand{\Audit}{\mathsf{audit}}
+\newcommand{\Rate}{\mathsf{rate}}
+\newcommand{\Rat}{\mathsf{ratio}}
+\newcommand{\Card}{\mathsf{Card}}
+\newcommand{\IR}{\mathsf{IR}}   % inner ratchet
+\newcommand{\ER}{\mathsf{ESR}}  % external selection ratchet
+\newcommand{\FG}{\mathsf{FG}}
+\newcommand{\GF}{\mathsf{GF}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbN}{\mathbb{N}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\given}{\,\middle|\,}
+
+\title{\vspace{-1.5em}\textbf{Ownership as Lawful Continuity}\\
+\large A Monograph on Conceptual and Praxeological Scope}
+\author{Jacob Alexander Elliott}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose a compact, receipts-first account of \emph{ownership} as lawful continuity under action. The core stance is praxeological: ownership is not an aura around artifacts but a ledger of admitted episodes that (i) survive invariant tests, (ii) compose without backsliding a time potential \(\Lc\), and (iii) bind control, liability, and bequest through a membrane that refuses narrative leakage. This monograph stakes the conceptual ground and the operational ground: a definition of the \textsc{Ownership Card}, a constitution of inner and outer ratchets, a completeness posture on stated fragments, and concrete protocols for claim, transfer, and revocation. We translate Hohfeld incidents into receipts, align identity with composable memory (IaaFIC), and derive alpha/beta--style decompositions of value creation into bulk (scale) versus order (sequence). The result is a law that breathes: small enough to carry, strong enough to grade, and explicit about its fences.
+\end{abstract}
+
+\tableofcontents
+
+\section{Preface (Scope and Temperament)}
+This document is not a policy pamphlet. It is a compact \emph{constitution} for ownership under the \emph{Lawful Accumulation of Information} (LAI) discipline. Claims live or die by \emph{receipts}---portable, blur-stable, audited invariants---not by prose. Where we overreach, we say so; where we can compile, we do so; where noise or physics forbid certainty, we state \(\varepsilon\)-tolerances and stop.
+
+\paragraph{Stated Fragment.} All completeness claims below hold on a named fragment \(\mathcal{L}\) determined by: witness rank \(\rank\,\Omega \le r\), alternations \(\le k\), blur band \([\betaStar,\betaStar+\epsilon]\), resource envelope \(E\), and a cover where gluing obstruction vanishes. Outside \(\mathcal{L}\) we assert soundness only.
+
+\section{Ownership in One Page}
+\begin{Definition}[Ownership (receipts form)]
+An agent \(A\) \emph{owns} an asset \(X\) within a scope \(S\) if there exists an \emph{Ownership Card} \(\Card(X;A,S)\) whose fields (provenance, control capability, liability budget, portability, blur band, composability reserves, identity continuity, bequest schedule, audit) are green, and for which any admitted episode \(e\) initiated by \(A\) within \(S\) satisfies:
+\begin{enumerate}[label=\textbf{O\arabic*.}, leftmargin=2.1em]
+  \item \textbf{Lawfulness:} \(\Rat\) \(d/b\le 1\), \(\Rate\) tails honest, \(\Blur\) witness bright \& control dark in \([\betaStar,\betaStar+\epsilon]\), \(\Audit\) recomputes from printed internals.
+  \item \textbf{Time monotonicity:} The Murphy horizon drops at fixed risk: \(\Delta \Lc(e) < 0\).
+  \item \textbf{Composability:} For admitted \(e_1,e_2\), \(\Delta \Lc(e_2\!\circ\!e_1)\le \Delta \Lc(e_1)+\Delta \Lc(e_2)\) and reserves do not breach a posted floor.
+\end{enumerate}
+\end{Definition}
+
+\noindent \textbf{Inner ratchet (\IR).} Only episodes that satisfy \(\textbf{O1--O3}\) are counted as ownership acts. \quad
+\textbf{Outer ratchet (\ER).} When an export class \(L'\) associated with \(X\) is green--green on Card fields and moves a pre-declared external metric \(M(t)\) under blur-locked rollout, ingestion (adoption into practice) is scheduled; only guard failure or \(\Delta M\le 0\) pauses.
+
+\section{The Ownership Card}
+Ownership is carried by a \emph{Card} rather than a proclamation. We collect fields that must be printed (and frozen) to make claims portable.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.24\linewidth} p{0.70\linewidth}@{}}
+\toprule
+\textbf{Field} & \textbf{Meaning (frozen for grading)} \\
+\midrule
+Provenance hash \(h\) & Content-addressed lineage: source receipts, A\(\rightarrow\)B\(\rightarrow\)A round-trip hash; canonical context.\\
+Control scope \(C\) & What \(A\) can do to \(X\): capabilities, rate/ratio envelopes, effect handlers.\\
+Liability budget \(L_b\) & Floors on residual risk and tail responsibility under admitted use; revocation triggers.\\
+Portability window & Dual gates under frozen slack: no DPI violations; \(d/b\le 1\) across translators.\\
+Blur band \([\betaStar,\betaStar+\epsilon]\) & Noise window used for grading; controls must go dark, witnesses stay bright.\\
+Composability reserves \(\sigma_{\mathrm{comp}}\) & Post-episode reserve floors (ratio, rate, blur, obstruction).\\
+Identity continuity \(K_c\) & Empirical Fisher/curvature proxy for continuity under blur (IaaFIC).\\
+Bequest schedule \(\mathsf{Bq}\) & License terms for transfer (time, scope, conditions); neutral steps allowed.\\
+Audit recipe & Exact recomputation path from printed internals; no narrative degrees of freedom.\\
+External metric \(M, \Delta M\) & Optional ESR fields: named outer dial, window, CI, ingest timer.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Praxeology: Action, Control, Liability}
+Ownership is \emph{praxeological}: it lives in \emph{admitted episodes}. We model an episode \(e\) as a typed effect that changes reachable states. The \emph{value} of ownership is the fraction of \(-\Delta \Lc\) attributable to \emph{order} \(K\) (lawful sequence) rather than bulk \(B\) (scale):
+\begin{equation}
+-\Delta \Lc \;=\; B \;+\; K, \qquad \Kairos \;=\; \frac{K}{-\Delta \Lc}.
+\end{equation}
+Here \(B\) is the commutative/gradient component and \(K\) is the curl/cyclic component evidenced by \(\rank\,\Omega>0\) (smooth) or \(\Delta R>0\) (discrete), both measured within \([\betaStar,\betaStar+\epsilon]\).
+
+\subsection{Hohfeld Incidents as Receipts}
+We translate Hohfeld's incidents into Card facts:
+\begin{itemize}[leftmargin=1.7em]
+  \item \emph{Claim-right / Duty:} \(h\) + \(C\) + \(L_b\) define who may act, who must refrain; tested by portability \& audit.
+  \item \emph{Privilege / No-right:} Scope where inaction bears no liability; encoded in \(L_b\) exceptions.
+  \item \emph{Power / Liability:} Capabilities that alter others' Cards; liability budget binds tail risk.
+  \item \emph{Immunity / Disability:} Contexts where another cannot alter your Card; proved by no-go fences (DPI, capacity).
+\end{itemize}
+
+\section{Membrane and Metabolism (ESR)}
+\paragraph{Membrane.} Exports are views; actuation flows only through invariants. Feedback from export may tighten guards; it cannot tune for applause. \paragraph{Metabolism.} Once \(L'\) is green--green and produces \(\Delta M > 0\) under blur-locked rollout, ingestion is timed. Aesthetic or provenance discomfort cannot veto; only guard failure or outer null result can.
+
+\begin{Law}[Admission-by-Necessity]
+If \(L'\) satisfies \(\textbf{O1--O3}\) on Card and \(\Delta M>0\) with blur locked, then any actor who refuses ingestion selects against itself. Ownership that hoards such \(L'\) violates praxeological minimality.
+\end{Law}
+
+\section{Composability and Neutrality}
+\begin{Theorem}[Horizon Monoid (fragment \(\mathcal{L}\))]
+On \(\mathcal{L}\), admitted episodes form a monoid under sequencing; the horizon is a monotone: \(\Lc(e_2\!\circ\! e_1)\le \Lc(e_1)\) if both are admitted. There exist neutral episodes that preserve \(\Lc\) while widening reserves.
+\end{Theorem}
+
+\begin{Proposition}[No-Go Inside Cone]
+Inside the portability cone (ratio+rate respected, blur locked), no composition of commuting effects can erase a previously constructed \(\Witness\) without increasing \(\Lc\) or breaching reserves.
+\end{Proposition}
+
+\section{Identity, Bequest, and Revocation}
+Identity is continuity that composes. Let IaaFIC supply a working-memory lane with parameters \((k,\beta,\tau)\) and curvature proxy \(K_c\).
+\begin{Definition}[Bequest]
+A bequest is an ownership transfer protocol \(\mathsf{Bq}\) that (i) preserves \(\Card\) fields within tolerance, (ii) composes without horizon backslide, and (iii) locks blur during rollout. Revocation reverses capability without erasing lawful receipts.
+\end{Definition}
+
+\section{Completeness Posture (Fragments and Proof Modes)}
+We adopt three modes for \(\text{Lawful}\Rightarrow\text{Realizable}\) on fragment \(\mathcal{L}\):
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+  \item \textbf{Constructive}: a compiler \(\mathcal{G}:\Card\mapsto\) realizer with cost bounds.
+  \item \textbf{Relative}: adjoint/normal form up to Blackwell/parametric equivalence.
+  \item \(\varepsilon\)\textbf{-complete}: realization within \(\varepsilon\) in a pre-declared Card metric, CI reported.
+\end{enumerate}
+The fences are printed: capacity/DPI, Lyapunov feasibility, gluing obstruction, blur floors, complexity bounds.
+
+\section{Error Factorization (How We Stop Lying)}
+Any realized map \(\widehat{\Phi}\) that aims at an ideal arrow \(\Phi^\star\) is graded along three axes:
+\begin{align}
+\delta_{\mathrm{spec}} &: \text{invariance honesty (A}\leftrightarrow\text{B round-trip, tail law, audit)},\\
+\varepsilon_{\mathrm{noise}} &: \text{blur honesty (}\beta\text{-ladder)},\\
+\eta_{\mathrm{order}} &: \text{sequence honesty (micro-loop scaling, Strang symmetry)}.
+\end{align}
+Acceptance requires \(\delta_{\mathrm{spec}}\!\le\!\tau_1,\ \varepsilon_{\mathrm{noise}}\!\le\!\tau_2,\ \eta_{\mathrm{order}}\!\ge\!\tau_3,\ \Delta \Lc<0\).
+
+\section{Ownership Algorithms (Protocols)}
+\subsection{Theia-Ownership Protocol}
+\noindent\textbf{Inputs:} \(\Card(X;A,S)\), blur band, outer metric \(M\) (optional).\\
+\textbf{Rule 1 (Admission).} Admit only episodes that make \(\Card\) green and reduce \(\Lc\).\\
+\textbf{Rule 2 (Composition).} Sequence admitted episodes only if reserves \(\ge\) floor; reprint \(\Card\).\\
+\textbf{Rule 3 (Ingestion).} If \(L'\) is green--green and \(\Delta M>0\), schedule ingestion on a timer; pause only on red guards or \(\Delta M\le 0\).\\
+\textbf{Rule 4 (Membrane).} Exports alter policy only through invariants.\\
+\textbf{Rule 5 (Bequest/Revocation).} Transfer that preserves \(\Card\) within tolerance; revoke capabilities, not receipts.
+
+\subsection{Ownership Round-Trip}
+Define translators \(T_{A\to B}\) and \(T_{B\to A}\) that preserve DPI and Card fields. The round-trip condition:
+\begin{equation}
+\Card\big(T_{B\to A} \circ T_{A\to B}(X;A,S)\big) \approx \Card(X;A,S)
+\end{equation}
+is mandatory for portability claims.
+
+\section{Legal-Economic Mapping (Hohfeld, Markets, ESR)}
+We sketch how markets act as an outer bath: \(M(t)\) is the external performance functional (retained users at fixed quality, unit economics at fixed SLA, share floor). \(\ER\) upgrades ideology to metabolism: if a lawful export moves \(M\), adoption is an obligation, not a preference. Hohfeld incidents become measurable via \(\Card\) and no-go fences; disputes become tests rather than narratives.
+
+\section{Use Cases (Fragments)}
+\begin{itemize}[leftmargin=1.7em]
+  \item \textbf{Model weights (IP):} \(\Card\) fixes provenance, capability, portability window; bequest schedules downstream licenses; \(\ER\) ties integration to outer metrics.
+  \item \textbf{Data assets:} Ownership is custody plus liability budget under blur; transportability is proven by round-trip.
+  \item \textbf{Strategies (alpha/beta):} Alpha is curl; beta is gradient. Ownership is the right to sequence that produces \(K\) at fixed risk.
+  \item \textbf{Biological protocols:} EV/exRNA realizers compile pulse order; liability floors encode biosafety; bequest is controlled transfer across labs.
+\end{itemize}
+
+\section{No-Go and Ethics}
+Some things cannot be owned: invariants, facts, and the law itself. These can be stewarded, not fenced. Where ownership claims would force DPI violations or raise \(\Lc\), the membrane refuses; presentation cannot overrule receipts.
+
+\section{Conclusion (Claim, Receipt, Bequeath, Hush)}
+Ownership, done lawfully, is a quiet ledger: claim once, print the \(\Card\), compose without giving back the clock, ingest what the organism can metabolize, and let apprentices inherit cadence instead of charisma. Everything else is weather.
+
+\end{document}
